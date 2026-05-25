@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="icon" href="resources/favicon.ico" type="image/x-icon" sizes="96x96" />
+    <title>Flip the coin | devChallenges.io</title>
+
+    <style>
+      :root{
+        --bg-color: #404A65;
+        --btn-color: #1F6FB0;
+        --fnt-color: #ECEDF0;
+        --fnt-outline: #35383F;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: kanit, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: var(--bg-color);
+        color: var(--fnt-color);
+      }
+
+      main {
+        margin-top: 10vh;
+        display: flex;
+        flex-direction: column;
+        max-width: 90vw;
+        row-gap: 3vh;
+      }
+
+      .title{
+        font-size: 4rem;
+        text-align: center;
+        font-weight: 900;
+        -webkit-text-stroke: 0.8vw var(--fnt-outline);
+      }
+
+      .instructions{
+        text-align: center;
+        font-size: 1.5rem;
+      }
+
+      .coin-image {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 3.5vh;
+      }
+
+      #coin {
+        object-fit: cover;
+        width: 12rem;
+        height: 12rem;
+      }
+
+      .animate {
+        animation-duration: 3s;
+        animation-fill-mode: both;  
+      }
+
+      .animate--slow {
+        animation-iteration-count: infinite;
+        animation-timing-function: ease-in-out; 
+      }
+
+      .bounce {
+        animation-name: bounce;
+      }
+
+      @keyframes bounce {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+    
+      #shadow {
+        object-fit: cover;
+        max-width: 10rem;
+        transition: transform 1.5s ease-in-out;
+        animation: shadow-shrink 3s infinite ease-in-out;
+      }
+
+      @keyframes shadow-shrink {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(0.85); opacity: 0.6; }
+      }
+
+      .result {
+        display: flex;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        min-height: 2rem;
+      }
+
+      .btn {
+        display: flex;
+        justify-content: center;
+      }
+
+      button {
+        cursor: pointer;
+        padding: 10px 50px;
+        max-width: fit-content;
+        font-size: 20px;
+        font-weight: 600;
+        background-color: var(--btn-color);
+        color: var(--fnt-color);
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0px 4.5px 0px rgba(31, 111, 176, 0.6);
+      }
+
+      @media (max-width: 500px){
+        .title{
+          font-size: 2rem;
+        }
+
+        .instructions{
+          font-size: 18px;
+        }
+      }
+
+      .author-info {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: var(--fnt-color);
+      }
+
+      .author-info a {
+        text-decoration: none;
+        color: var(--btn-color);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="title">Flip the Coin Game</h1>
+      <p class="instructions">     
+        Press the coin or the button to flip the coin
+      </p>
+      <div class="coin-image">
+        <img id="coin" class="animate bounce animate--slow" src="resources/heads.svg">
+        <img id="shadow" src="resources/shadow.svg"> 
+      </div>
+      <div class="result"></div>
+      <div class="btn">
+        <button class="play">RANDOM</button>
+      </div>
+    </main>
+
+    <div class="author-info">
+      Coded by <a href="#">Denis</a> | Challenge by
+      <a href="https://www.devchallenges.io?ref=challenge" target="_blank">devChallenges.io</a>.
+    </div>
+
+    <script>
+      const playBtn = document.querySelector('.play');
+      const display = document.querySelector('.result');
+      const coinImg = document.getElementById('coin');
+
+  
+      const savedScore = localStorage.getItem('score') || 'HEADS';
+      display.innerHTML = savedScore;
+      coinImg.src = savedScore === 'HEADS' ? "resources/heads.svg" : "resources/tails.svg";
+
+      function flipCoin(){
+        const isHeads = Math.random() < 0.5;
+        const outcome = isHeads ? "Heads" : "Tails";
+
+        if (outcome === 'HEADS'){
+          coinImg.src = 'resources/heads.svg';
+        }else{
+          coinImg.src = 'resources/tails.svg';
+        }
+
+        display.innerHTML = outcome;
+        localStorage.setItem('score', display.innerHTML);
+      };
+
+      playBtn.addEventListener('click', flipCoin);
+      coinImg.addEventListener('click', flipCoin);
+    </script>
+  </body>
+</html>
